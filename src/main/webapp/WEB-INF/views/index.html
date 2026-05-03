@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Spring MVC Yönetim Paneli</title>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" />
+    <style>
+        body {
+            background-color: #fbf9f6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #400406;
+        }
+
+        .navbar-custom {
+            background-color: #515A47;
+            border-radius: 0;
+            border: none;
+        }
+
+        .navbar-custom .navbar-brand,
+        .navbar-custom .navbar-nav>li>a {
+            color: #D7BE82;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .hero-panel {
+            background-color: white;
+            border-top: 5px solid #7A4419;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            border-radius: 8px;
+            margin-top: 50px;
+        }
+
+        .hero-title {
+            color: #400406;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .btn-custom {
+            background-color: #7A4419;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            font-size: 16px;
+            border-radius: 4px;
+            transition: 0.3s;
+        }
+
+        .btn-custom:hover {
+            background-color: #755C1B;
+            color: white;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .info-box {
+            background-color: #D7BE82;
+            color: #400406;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 30px;
+            font-weight: 500;
+        }
+
+        .list-group-item {
+            border-color: #e5dfd3;
+            color: #515A47;
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-custom">
+        <div class="container">
+            <div class="navbar-header">
+                <a class="navbar-brand" href="#">CRUD PANEL</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="hero-panel text-center">
+            <h1 class="hero-title">Yönetim Paneline Hoş Geldiniz</h1>
+            <p style="font-size: 16px; color: #515A47; margin-bottom: 30px;">Spring MVC ve Hibernate kullanılarak
+                geliştirilmiş veritabanı yönetim sistemi.</p>
+            <a th:href="@{/users/list}" class="btn btn-custom">Kullanıcı Listesine Git</a>
+            <a th:href="@{/tasks/list}" class="btn btn-custom"
+                style="background-color: #515A47; margin-left: 10px;">Görev Listesine Git</a>
+        </div>
+
+        <div class="row" style="margin-top: 40px;">
+            <div class="col-sm-6">
+                <h3 style="color: #755C1B; font-weight: bold;">Kullanılan Teknolojiler</h3>
+                <ul class="list-group">
+                    <li class="list-group-item">JPA / Hibernate</li>
+                    <li class="list-group-item">Spring MVC</li>
+                    <li class="list-group-item">MySQL</li>
+                    <li class="list-group-item">Thymeleaf</li>
+                </ul>
+            </div>
+            <div class="col-sm-6">
+                <h3 style="color: #755C1B; font-weight: bold;">Mimari Katmanlar</h3>
+                <ul class="list-group">
+                    <li class="list-group-item">View (Arayüz)</li>
+                    <li class="list-group-item">Controller (Denetleyici)</li>
+                    <li class="list-group-item">Service (İş Mantığı)</li>
+                    <li class="list-group-item">DAO (Veri Erişimi)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

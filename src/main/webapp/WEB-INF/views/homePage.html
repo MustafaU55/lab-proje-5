@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Kullanıcı Listesi</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" />
+    <style>
+        body {
+            background-color: #fbf9f6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #400406;
+        }
+
+        .navbar-custom {
+            background-color: #515A47;
+            border-radius: 0;
+            border: none;
+            margin-bottom: 40px;
+        }
+
+        .navbar-custom .navbar-brand {
+            color: #D7BE82;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .custom-panel {
+            border: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            border-radius: 8px;
+            overflow: hidden;
+            background: white;
+        }
+
+        .custom-panel-heading {
+            background-color: #755C1B;
+            padding: 15px 20px;
+        }
+
+        .btn-add {
+            background-color: #D7BE82;
+            color: #400406;
+            font-weight: bold;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .btn-add:hover {
+            background-color: #c2aa70;
+            color: #400406;
+        }
+
+        .table-custom thead {
+            background-color: #515A47;
+            color: #D7BE82;
+        }
+
+        .table-custom>tbody>tr>td {
+            vertical-align: middle;
+            border-color: #f0ebe1;
+        }
+
+        .btn-edit {
+            background-color: #7A4419;
+            color: white;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .btn-edit:hover {
+            background-color: #5c3210;
+            color: white;
+        }
+
+        .btn-delete {
+            background-color: #400406;
+            color: white;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .btn-delete:hover {
+            background-color: #260203;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-custom">
+        <div class="container">
+            <div class="navbar-header">
+                <a class="navbar-brand" th:href="@{/}">CRUD PANEL</a>
+            </div>
+            <ul class="nav navbar-nav">
+                <li class="active"><a th:href="@{/users/list}"
+                        style="color: #D7BE82; font-weight: bold;">Kullanıcılar</a></li>
+                <li><a th:href="@{/tasks/list}" style="color: white;">Görevler</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="custom-panel">
+            <div class="custom-panel-heading">
+                <a th:href="@{/users/getPageUserAdd}" class="btn btn-add"> + Yeni Kullanıcı Ekle</a>
+            </div>
+            <table class="table table-hover table-custom" style="margin-bottom: 0;">
+                <thead>
+                    <tr>
+                        <th style="padding: 15px;">ID</th>
+                        <th>İsim Soyisim</th>
+                        <th>E-posta</th>
+                        <th>Telefon</th>
+                        <th style="width: 100px;">Düzenle</th>
+                        <th style="width: 100px;">Sil</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="data : ${datas}">
+                        <td style="padding: 15px; font-weight: bold; color: #515A47;" th:text="${data.userId}"></td>
+                        <td th:text="${data.userName}"></td>
+                        <td th:text="${data.email}"></td>
+                        <td th:text="${data.phone}"></td>
+                        <td>
+                            <a class="btn btn-edit btn-sm btn-block"
+                                th:href="@{/users/edit/{id}(id=${data.userId})}">Düzenle</a>
+                        </td>
+                        <td>
+                            <button class="btn btn-delete btn-sm btn-block"
+                                th:onclick="'deleteUser(' + ${data.userId} + ')'">Sil</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script>
+        function deleteUser(id) {
+            Swal.fire({
+                title: 'Emin misiniz?',
+                text: "Bu kullanıcıyı ve ona ait tüm görevleri kalıcı olarak sileceksiniz!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#400406', 
+                cancelButtonColor: '#515A47',  
+                confirmButtonText: 'Evet, Sil!',
+                cancelButtonText: 'İptal'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = '/lab-proje/users/userDelete/' + id;
+                }
+            })
+        }
+    </script>
+</body>
+
+</html>
